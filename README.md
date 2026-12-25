@@ -78,6 +78,7 @@
 ## 当前状态（如实）
 
 - 版本：本体 **0.1.1.1**；最新实验快照 **0.1.1.1-EXP-5**（2026-12-25）。`-EXP-N` 只用于快照标签，DLL 内部版本与 `BepInPlugin` 版本始终是 `0.1.1.1`；在项目所有者确认完成之前不会去掉 EXP 标签。快照 DLL 不进入版本库。
+- 发布：GitHub 预发布 **`v0.1.1.1-EXP-5`** 提供整合包 `MysteryLoverForAccessibility-v0.1.1.1-EXP-5.zip`（992,519 B；SHA-256 `765427140F7EFA922B45FADD77895AA6E42BB363F963A4E1928B9E9E4EE1A6E6`；37 个文件）。**只有这一个 zip 资产，没有安装程序，也没有安装脚本**；内容与安装见下文「安装」。
 - 三作实机自动化测试（后台 `PostMessage` 发送窗口消息 + 读取 BepInEx 日志断言，**不是人耳听音**）：
 
 | 套件 | 覆盖 | ML1 | ML2 | ML2.5 |
@@ -95,20 +96,23 @@
 
 ## 安装（仅限正版玩家）
 
-> 本仓库当前只发布**源码**，不随库提交 DLL、BepInEx 或其它二进制（`.gitignore` 排除，提交闸门也禁止）。请先按「构建」编出 `LovestoryA11y.dll`；若之后 Releases 提供整合包，则以发布页说明为准。
+**最快的装法**：到 [Releases](https://github.com/Nornageste-mh/MysteryLoverForAccessibility/releases) 下载整合包 `MysteryLoverForAccessibility-v0.1.1.1-EXP-5.zip`（预发布），解压后把里面的东西**整体**拷进游戏根目录（有游戏 exe 的那一层，例如 `Steam\steamapps\common\Mystery Lover`）。zip 内容 = 官方 BepInEx 5.4.23.5（win x64）运行时 + `BepInEx\plugins\LovestoryA11y.dll` + `nvdaControllerClient.dll`（NVDA 可选客户端）+ `安装说明.txt` + `licenses\`（第三方组件许可，**别删**）。**三作各自解压一份**（同一个 DLL 通用于三作）。压缩包内没有任何安装程序或安装脚本——解压复制即可。
 
-补丁由 BepInEx 在运行时挂载，**不修改任何游戏文件**，所以安装就是「拷文件」。三作需要**各自**准备一份 BepInEx 5；同一个 `LovestoryA11y.dll` 同时适用于三作。
+> 仓库本身只发布源码，不随 Git 提交 DLL、BepInEx 或其它二进制（`.gitignore` 排除，提交闸门也禁止）；整合包只作为 GitHub Releases 资产提供。想自己编译的看「构建」。
 
-1. 为每作安装 **BepInEx 5.4.23.5（win x64）**：从 [BepInEx Releases v5.4.23.5](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) 下载 `BepInEx_win_x64_5.4.23.5.zip`，解压到该作的游戏根目录（有游戏 exe 的那一层，例如 `Steam\steamapps\common\Mystery Lover`）。三作各自一份，不要混用目录。
-2. 把构建出的 `LovestoryA11y.dll` 复制到**每一作**的 `BepInEx\plugins\`：
+也可自己编译后手动安装：
+
+1. 为每作安装 **BepInEx 5.4.23.5（win x64）**：从 [BepInEx Releases v5.4.23.5](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) 下载 `BepInEx_win_x64_5.4.23.5.zip`，解压到该作的游戏根目录。三作各自一份，不要混用目录。
+2. 把编译出的 `LovestoryA11y.dll` 复制到**每一作**的 `BepInEx\plugins\`：
    - `...\Mystery Lover\BepInEx\plugins\LovestoryA11y.dll`
    - `...\Mystery Lover 2\BepInEx\plugins\LovestoryA11y.dll`
    - `...\Mystery Lover 2.5\BepInEx\plugins\LovestoryA11y.dll`
 3. 从 **Steam** 启动游戏（直接启动 exe 可能被 Steam 上下文退出）。启动后游戏目录下会出现 `BepInEx\LogOutput.log`，其中有 `[系列] LovestoryA11y 0.1.1.1 已加载；事件挂点=10`（ML2.5 为 11）。
 
+补丁由 BepInEx 在运行时挂载，**不修改任何游戏文件**。如果已经装过别的 BepInEx 模组：不要覆盖对方已有的 `winhttp.dll` / `BepInEx\core\`；只需要放入 `LovestoryA11y.dll`（需要 NVDA 直连时再放 `nvdaControllerClient.dll`）即可。详见整合包内的 `安装说明.txt`。
+
 - 配置文件位于 `BepInEx\config\c3f6a2d1-7b4e-4c8a-9d5f-1e2b3a4c6d81.cfg`（首次启动后生成，见下文「配置项」）。
 - **卸载**：删掉 `BepInEx\plugins\LovestoryA11y.dll` 即可让模组失效；连同 `BepInEx\` 一并删除则彻底还原。存档在游戏自己的本地目录，不受影响。
-- 如果已经装过别的 BepInEx 模组：不要覆盖对方已有的 `winhttp.dll` / `BepInEx\core\`；只需要放入 `LovestoryA11y.dll`（前提是已有可用的 BepInEx 5 环境）。
 
 ---
 
@@ -187,6 +191,7 @@ dotnet build src\LovestoryA11y\LovestoryA11y.csproj -c Release -o build\rel `
 │  ├─ Utage/                     Utage 事件挂点、选项焦点、uGUI 焦点与标签
 │  ├─ Platform/                  语音 / 朗读平台层（GalA11y Demo Framework，MIT）
 │  └─ NOTICE.md                  平台层来源说明与指纹
+├─ packaging/                    整合包内的 安装说明.txt 与 THIRD-PARTY-NOTICES.txt（源文件）
 ├─ tests/e2e/                    实机自动化脚本 + results/ 结构化结果
 ├─ tools/
 │  ├─ ContractCheck/             静态契约检查（Mono.Cecil）
@@ -266,6 +271,6 @@ dotnet run --project tools\ContractCheck -c Release -- `
 - **本项目为非官方第三方工具**：与游戏开发商、发行商 Never Knows Best 无任何关系，未获其授权或背书。游戏著作权归他们所有，本仓库只发布补丁代码、测试与文档，不含任何游戏资源。
 - **按「现状」提供，不承担任何责任**：因使用本软件导致的游戏存档损坏、游戏崩溃、账号受限、或与游戏厂商及任何第三方产生的争议与索赔，作者与贡献者均不负责。是否使用请自行判断并自担风险。
 
-第三方组件：BepInEx 5.4.23.5 与 HarmonyX / Mono.Cecil / MonoMod（MIT）、UnityDoorstop（LGPL-2.1）、UnityPy（MIT，仅分析脚本使用）、NVDA Controller Client（LGPL-2.1）与 Tolk（LGPL-3.0，不随附）、争渡 ZDSRAPI（专有，不随附）、.NET SDK 8（MIT，仅构建期）—— 详见 [NOTICE.md](NOTICE.md)。
+第三方组件：BepInEx 5.4.23.5 与 HarmonyX / Mono.Cecil / MonoMod（MIT）、UnityDoorstop（LGPL-2.1）、NVDA Controller Client（LGPL-2.1，仅随 Releases 整合包原样分发）、UnityPy（MIT，仅分析脚本使用）、Tolk（LGPL-3.0，不随附）、争渡 ZDSRAPI（专有，不随附）、.NET SDK 8（MIT，仅构建期）—— 详见 [NOTICE.md](NOTICE.md)。
 
-> 说明：BepInEx 5 是 **MIT**；BepInEx 6 才是 LGPL-2.1。本仓库未捆绑任何第三方二进制。
+> 说明：BepInEx 5 是 **MIT**；BepInEx 6 才是 LGPL-2.1。Git 仓库内容不含任何第三方二进制；Releases 整合包仅原样随附 BepInEx 5.4.23.5 运行时与 NVDA Controller Client 等组件，许可全文随包放在 `licenses\`。

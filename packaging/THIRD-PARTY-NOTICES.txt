@@ -1,0 +1,114 @@
+﻿MysteryLoverForAccessibility（LovestoryA11y 0.1.1.1-EXP-5）第三方组件与许可证
+====================================================================
+（随 GitHub Releases 整合包分发 · 2026-12-25）
+
+
+本整合包除本模组 LovestoryA11y.dll 与安装说明 / 许可文档外，还随附以下
+第三方二进制组件。它们全部以未经修改的原样形式再分发，各自作为独立文件
+存在；本模组没有静态链接它们中的任何一个，也没有改动其代码。
+
+本模组自身不含上述组件的任何部分，也不含任何游戏资源、剧情文本、反编译
+或提取内容。
+
+
+------------------------------------------------------------
+一、组件清单
+------------------------------------------------------------
+
+1) BepInEx 5.4.23.5 (win x64)
+   随包文件：BepInEx\core\ 下的 BepInEx 核心组件、doorstop_config.ini、
+             .doorstop_version、changelog.txt、winhttp.dll（官方包原样）
+   许可证  ：MIT — Copyright (c) 2018 Bepis
+   上游    ：https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5
+   全文    ：MIT-BepInEx.txt
+
+2) BepInEx.Harmony（BepInEx 5.4.23.5 内置子模块，提交 d4cdcb4c）
+   随包文件：BepInEx\core\BepInEx.Harmony.dll、HarmonyXInterop.dll、0Harmony20.dll
+   许可证  ：MIT
+             注：上游 LICENSE 的版权行为 "Copyright (c) 2019"，持有人一项
+             本身就是空的，此处照原样保留，未替上游补写。
+   上游    ：https://github.com/BepInEx/BepInEx.Harmony
+   全文    ：MIT-BepInEx.Harmony.txt
+
+3) HarmonyX 2.9.0
+   随包文件：BepInEx\core\0Harmony.dll
+   许可证  ：MIT，带**两个**版权行
+             Copyright (c) 2020 BepInEx
+             Copyright (c) 2017 Andreas Pardeike（Harmony 2 原作者，HarmonyX 是其分支）
+   上游    ：https://github.com/BepInEx/HarmonyX
+   全文    ：MIT-HarmonyX.txt、MIT-Harmony.txt（两个文件都要保留）
+
+4) Mono.Cecil 0.10.4
+   随包文件：BepInEx\core\Mono.Cecil.dll、Mono.Cecil.Mdb.dll、
+             Mono.Cecil.Pdb.dll、Mono.Cecil.Rocks.dll
+   许可证  ：MIT，带**两个**版权行
+             Copyright (c) 2008 - 2015 Jb Evain
+             Copyright (c) 2008 - 2011 Novell, Inc.
+   上游    ：https://github.com/jbevain/cecil
+   全文    ：MIT-Mono.Cecil.txt
+
+5) MonoMod 22.01.29.01
+   随包文件：BepInEx\core\MonoMod.RuntimeDetour.dll、MonoMod.Utils.dll
+   许可证  ：MIT — Copyright (c) 2015 - 2020 0x0ade
+   上游    ：https://github.com/MonoMod/MonoMod
+   全文    ：MIT-MonoMod.txt
+
+6) UnityDoorstop 4.5.0
+   随包文件：winhttp.dll、.doorstop_version
+   许可证  ：GNU LGPL 2.1（仅 2.1 版）
+   上游    ：https://github.com/NeighTools/UnityDoorstop
+   全文    ：LGPL-2.1-UnityDoorstop.txt
+   注      ：Doorstop 3 曾以 CC0 发布，自 Doorstop 4 起改为 LGPLv2.1，
+             请勿沿用 CC0 的判断。
+
+7) NVDA Controller Client（Controller Client API 2.0）
+   随包文件：nvdaControllerClient.dll
+             （包根一份 + BepInEx\plugins\ 一份，两份内容完全相同，
+               包根那份是给 Mono 的 DllImport 查找用的，不是两个不同组件）
+   许可证  ：GNU LGPL 2.1（仅 2.1 版）
+   上游    ：NV Access — https://github.com/nvaccess/nvda
+             （目录 extras/controllerClient 与 nvdaHelper/client）
+   全文    ：LGPL-2.1.txt
+   说明    ：本模组只在检测到 NVDA 可用时调用；其它情况自动回退到下一后端。
+
+
+------------------------------------------------------------
+二、本模组自身
+------------------------------------------------------------
+
+LovestoryA11y.dll 及其源码、测试与文档采用 MIT 许可
+（Copyright (c) 2026 Nornageste-mh），附加条款见 LovestoryA11y-NOTICE.md
+（与仓库根目录 NOTICE.md 相同）及 LovestoryA11y-LICENSE.txt（与 LICENSE 相同）。
+
+本模组的源码、测试与文档由 AI 编程助手（DeepSeek 模型，运行于
+DeepSeek Harness）生成和修改；初版工程由自动化 Demo 输出程序
+GalA11yForge（Gal 无障碍辅助 Demo 快速生成工具）v0.2.92.0 自动输出。
+项目所有者为需求、测试环境、决策与验收方，不是手写作者。
+
+Platform/ 平台层来自 GalA11y Demo Framework（A11y Framework，MIT，
+Copyright (c) 2026 Nornageste-mh）。
+
+
+------------------------------------------------------------
+三、未随包分发的可选组件
+------------------------------------------------------------
+
+Tolk（LGPL-3.0）：不随本整合包分发。需要时由用户自行获取，并遵守其许可
+（随包分发须附许可全文与来源）。
+
+争渡读屏 ZDSRAPI（专有）：不随本整合包分发。由用户已安装的争渡读屏提供，
+并遵守其许可。
+
+BepInEx 6：不适用。本模组基于 BepInEx 5.4.23.5；BepInEx 5 为 MIT，
+BepInEx 6 才是 LGPL-2.1。
+
+UnityPy、Mono.Cecil 工具引用、.NET SDK 8 等构建 / 分析期依赖不随整合包
+分发；详见仓库 NOTICE.md。
+
+
+------------------------------------------------------------
+四、许可文本位置
+------------------------------------------------------------
+
+以上许可证全文均位于本目录（licenses\）。分发或再分发本整合包时，
+请完整保留本目录，不要删除任何文件。

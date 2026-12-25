@@ -1,0 +1,117 @@
+﻿恋爱绮谭系列无障碍模组（LovestoryA11y）0.1.1.1-EXP-5
+安装说明（整合包）
+============================================================
+
+【这是什么】
+一份 LovestoryA11y.dll，同时适用于《恋爱绮谭》三作：
+  恋爱绮谭~不存在的夏天~       Steam AppID 1345740
+  恋爱绮谭 不存在的真相          Steam AppID 1777430
+  恋爱绮谭 不存在的回忆          Steam AppID 2981450
+本模组是玩家自制的第三方无障碍工具，与开发商 / 发行商 Never Knows Best
+没有任何关系，未获其授权或背书。请先通过 Steam 购买正版三作后再使用。
+本整合包不包含游戏本体，也不含任何游戏资源。
+
+本模组是 Vibe coding（AI 生成）产物：源码、测试与文档由 AI 编程助手
+（DeepSeek 模型，运行于 DeepSeek Harness）生成和修改；初版工程由自动化
+Demo 输出程序 GalA11yForge v0.2.92.0 自动输出。项目所有者负责提需求、
+提供测试环境、决策与验收，不是代码或文档的手写作者。
+
+【当前版本状态（如实）】
+- 版本：0.1.1.1-EXP-5（实验快照；DLL 内部版本 0.1.1.1）。这是预发布版本。
+- 三作实机自动化测试（后台 PostMessage + 日志断言）82 条断言 PASS / 0 FAIL：
+  Smoke 9/9、9/9、10/10；Config 11/11 ×3；Dialog 7/7 ×3。
+- 这是自动化日志断言，不是人耳听音验收；语音后端实机只确认到 SAPI 回退
+  的调用。仍为实验版本，尚未覆盖全部界面，详见项目 README「已知问题」。
+- 完整说明与未验证边界：
+  https://github.com/Nornageste-mh/MysteryLoverForAccessibility
+
+【压缩包内容】
+winhttp.dll、doorstop_config.ini、.doorstop_version、changelog.txt
+                                     BepInEx 5.4.23.5 官方运行时（未修改）
+BepInEx\core\...                     BepInEx 5.4.23.5 核心组件（未修改）
+BepInEx\plugins\LovestoryA11y.dll   本模组（SHA-256 见文末）
+nvdaControllerClient.dll            NVDA Controller Client（LGPL-2.1，可选；
+                                    包根与 BepInEx\plugins\ 各一份，内容相同）
+安装说明.txt                         本文件
+licenses\                           第三方组件许可证与声明（请保留，不要删除）
+
+【安装（仅限正版玩家）】
+本整合包没有安装程序，也没有安装脚本——解压、复制即可。
+
+1. 关闭游戏。
+2. 把压缩包里的全部内容解压 / 复制到游戏根目录（有游戏 exe 的那一层，例如
+   Steam\steamapps\common\Mystery Lover）。保持压缩包内的目录结构不变。
+   - 三作各自独立安装：每作根目录都需要一份上述文件。
+   - 如果已经装过 BepInEx 5 或其它模组：不要覆盖对方已有的 winhttp.dll 与
+     BepInEx\core\；只把 BepInEx\plugins\LovestoryA11y.dll 复制到你的
+     BepInEx\plugins\，需要 NVDA 直连时把 nvdaControllerClient.dll 放到
+     游戏根目录与 BepInEx\plugins\。
+3. 从 Steam 启动游戏（不要直接双击 exe，可能因缺少 Steam 上下文退出）。
+4. 启动后检查游戏目录 BepInEx\LogOutput.log，应能看到：
+     [系列] LovestoryA11y 0.1.1.1 已加载；事件挂点=10   （ML2.5 为 11）
+   以及若干 [挂点] 已挂载 ... 行与朗读日志 [Speech] / [朗读]。
+
+【主要按键】
+Tab / Shift+Tab      下一个 / 上一个可见且可交互的控件（选项等待中或输入框
+                     聚焦时不抢）
+方向键               游戏原生 uGUI 导航：选项之间循环并逐项播报；按钮之间
+                     移动；滑块上 ← / → 调值
+Enter（含小键盘回车） 激活当前焦点控件；剧情中推进对白
+=                    重读上一段（可在配置中改键或留空禁用）
+Esc                  关闭 / 取消当前对话框或返回上层（游戏原生）
+Ctrl                 快进（游戏原生）
+
+模组没有 F2 导航模式、没有定时扫屏、没有 F9 后端热切换、没有数字键直选。
+
+【配置】
+首次启动后生成：BepInEx\config\c3f6a2d1-7b4e-4c8a-9d5f-1e2b3a4c6d81.cfg
+常用项：
+  [语音] 后端 = auto
+      auto 按 Tolk → NVDA → 争渡读屏（ZDSR）→ SAPI 选第一个可用；也可填
+      tolk / nvda / zdsr / sapi 固定。未捆绑 Tolk / 争渡 API；无可用读屏时
+      回退系统语音（需要系统装有中文语音）。
+  [快捷键] 重读 = =
+      重读上一段；留空禁用。
+  [诊断] 详细日志 = false
+      增加诊断计数；不影响日志是否写入朗读文本。
+  其余 [朗读] / [确认] 等为平台保留设置，可保持默认。
+
+【日志隐私（重要）】
+BepInEx\LogOutput.log 会记录 [Speech] / [朗读] 的朗读文本，可能包含剧情
+正文、选项、界面文字。公开贴日志前请先脱敏，或只保留计数 / 诊断摘要。
+
+【已知问题（简版）】
+- 标题等界面部分按钮仍可能读日语默认 Label（如 はじめから / ロード /
+  コンフィグ），而不是画面可见的英 / 中双语；只有「声音」设置页部分标签
+  与协议翻页按钮做了实机中文映射。
+- Display 设置页、Load / Extra / Gallery / Download、Save / Load / Backlog /
+  Phone 底栏、手机笔记、3 按钮对话框、1 按钮对话框、输入框、手柄 / 前台
+  键盘 / 输入法、长时间运行等未测或未完成。
+- ML2.5 开场 13 页《用户协议》只有按钮可读，正文不朗读。
+- 选项 / 菜单导航基于 uGUI 原生选中；Shift+Tab、重读键尚未纳入自动化断言。
+- 本整合包未包含 Tolk / 争渡 API，也未在本作实机验证 NVDA / Tolk / 争渡
+  直连；实机只确认到 SAPI 回退调用。人耳听音未验收。
+完整列表见仓库 README「已知问题 / 注意事项」。
+
+【卸载】
+删除 BepInEx\plugins\LovestoryA11y.dll 即可让模组失效；删除整个游戏目录下
+的 BepInEx\、winhttp.dll、doorstop_config.ini、.doorstop_version、
+nvdaControllerClient.dll、changelog.txt 即恢复原样。游戏存档不受影响。
+
+【校验】
+LovestoryA11y.dll SHA-256：
+9C9FC53700D1E3F197CECF7A6F4F255DA45DE4236F8CE91195821EEEC3690032
+压缩包 SHA-256：见 GitHub Release 页面。
+在 PowerShell 中校验：
+  Get-FileHash .\BepInEx\plugins\LovestoryA11y.dll -Algorithm SHA256
+
+【许可与来源】
+本模组补丁代码与文档采用 MIT 许可（Copyright (c) 2026 Nornageste-mh）；
+附加署名要求与免责条款见 licenses\LovestoryA11y-NOTICE.md。
+随附第三方组件：BepInEx 5.4.23.5、HarmonyX、BepInEx.Harmony、Mono.Cecil、
+MonoMod（MIT）、UnityDoorstop（LGPL-2.1）、NVDA Controller Client
+（LGPL-2.1，未经修改原样分发）—— 清单与许可证全文见
+licenses\THIRD-PARTY-NOTICES.txt。
+本整合包不包含任何游戏资源或剧情文本；不绕过技术保护措施，不修改、
+不替换游戏文件。
+项目地址：https://github.com/Nornageste-mh/MysteryLoverForAccessibility

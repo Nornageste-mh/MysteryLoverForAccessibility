@@ -24,7 +24,7 @@
 | BepInEx 5.4.x（本体） | MIT | 用户自行下载安装；本工程只引用其 DLL 编译，不随附也不修改 BepInEx 本体 |
 | UnityDoorstop（BepInEx 5 包内 winhttp.dll） | LGPL-2.1 | 随用户安装的 BepInEx 5 离线包提供；本工程不修改、不重签名 |
 | HarmonyX | MIT | 随 BepInEx 5 提供 |
-| NVDA Controller Client | LGPL-2.1 | 不随附；装了 NVDA 时由系统提供 |
+| NVDA Controller Client | LGPL-2.1 | 仅随 GitHub Releases 整合包原样分发；不进入 Git 仓库 |
 | Tolk | LGPL-3.0 | 不随附；需要时由用户自行安装 |
 | ZDSRAPI（争渡） | 专有 | 不随附；由用户自备并遵守其许可 |
 | .NET SDK 8 | MIT | 仅构建期需要 |

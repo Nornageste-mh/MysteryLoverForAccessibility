@@ -4,6 +4,13 @@
 
 版本规则：DLL 内与 `BepInPlugin` 的版本始终是四段数字；每个实验快照只在快照标签 / 文件名上追加 `-EXP-N`（N 递增，不写进 DLL）。在项目所有者确认完成之前，快照保留 EXP 标签。
 
+## 0.1.1.1-EXP-5 发布包（2026-12-25）
+
+- GitHub 预发布 **`v0.1.1.1-EXP-5`**，唯一资产 `MysteryLoverForAccessibility-v0.1.1.1-EXP-5.zip`（992,519 B；SHA-256 `765427140F7EFA922B45FADD77895AA6E42BB363F963A4E1928B9E9E4EE1A6E6`；37 个文件）。
+- 内容：官方 BepInEx 5.4.23.5（win x64，未修改）+ `BepInEx\plugins\LovestoryA11y.dll`（EXP-5 快照，SHA-256 `9C9FC53700D1E3F197CECF7A6F4F255DA45DE4236F8CE91195821EEEC3690032`）+ `nvdaControllerClient.dll`（NVDA Controller Client，LGPL-2.1，未修改；包根与 `BepInEx\plugins\` 各一份）+ `安装说明.txt` + `licenses\`（11 个许可 / 声明文件）。
+- **不包含安装程序或安装脚本**，只有压缩包；不含游戏本体、游戏资源或剧情文本。
+- 发布包内 `安装说明.txt` 与 `licenses\THIRD-PARTY-NOTICES.txt` 的源文件位于 `packaging/`。
+
 ## 0.1.1.1-EXP-5（2026-12-25）
 
 **主题：系统对话框继承链去重**

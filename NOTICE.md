@@ -105,7 +105,7 @@ notices and license texts must be preserved.
 | MonoMod | MIT | MonoMod 项目及其贡献者 | HarmonyX 的运行依赖；不随本仓库分发 |
 | Mono.Cecil | MIT | Mono 项目 / Jb Evain | 仅 `tools/ContractCheck` 的编译引用（取自本机 BepInEx `core`）；本仓库不捆绑 |
 | Tolk | LGPL-3.0 | Tolk 项目及其贡献者 | 可选语音后端；本仓库不随附，需用户自备 |
-| NVDA Controller Client | LGPL-2.1 | NV Access | 可选语音后端；本仓库不随附，装了 NVDA 时由系统提供 |
+| NVDA Controller Client | LGPL-2.1 | NV Access | 可选语音后端；Git 仓库不随附，GitHub Releases 整合包以未修改的原样随附 `nvdaControllerClient.dll`（含许可全文） |
 | ZDSRAPI（争渡读屏） | 专有 | 争渡读屏 | 可选语音后端；本仓库不随附，由用户自备并遵守其许可 |
 | UnityPy | MIT | K0lb3 | 仅 `tools/inspect_ui_focus.py` 分析时由用户自行安装；不随本仓库分发 |
 | .NET SDK 8 | MIT | .NET Foundation | 仅构建期需要 |
