@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "expLabel": "0.1.1.1-EXP-5",
+  "version": "0.1.1.1",
+  "title": "ml2",
+  "titleName": "Mystery Lover 2",
+  "deployedDllSha256": "9C9FC53700D1E3F197CECF7A6F4F255DA45DE4236F8CE91195821EEEC3690032",
+  "testedAt": "2026-12-25T13:53:24.0035998+08:00",
+  "pass": true,
+  "cases": [
+    {
+      "id": "T01",
+      "name": "加载与挂点",
+      "pass": true,
+      "detail": "mounted=10 expected=10; skipped=1 expected=1; contract=True; errors=0; pid=33852 hwnd=132917964"
+    },
+    {
+      "id": "T02",
+      "name": "标题 Tab 焦点遍历",
+      "pass": true,
+      "detail": "events=9; first=StartGame; last=StartGame; controls=StartGame[8], LoadGame[6], Config[8], Extra[8], Weibo[9], Exit[8], Bilibili[9], NewsToggle[6], StartGame[8]"
+    },
+    {
+      "id": "T03",
+      "name": "标题控件标签覆盖率",
+      "pass": true,
+      "detail": "labelled(speechLength>2)=9/9"
+    },
+    {
+      "id": "T04",
+      "name": "Enter 从标题进入正文",
+      "pass": true,
+      "detail": "正文事件 0 -> 1; preludeChoices=0; preludeRightSeen=False; speech=9"
+    },
+    {
+      "id": "T05",
+      "name": "Ctrl 快进到达选项",
+      "pass": true,
+      "detail": "found=True; phases=3; 正文事件=386; speech=395; elapsed=55.9s"
+    },
+    {
+      "id": "T06",
+      "name": "选项播报与焦点交给游戏",
+      "pass": true,
+      "detail": "optionEvents=1; explicitNavigation=1; focusAssigned=1"
+    },
+    {
+      "id": "T07",
+      "name": "选项方向键不泄漏且逐项播报",
+      "pass": true,
+      "detail": "focusDelta=1; control=MLSelectionItem(Clone); speechLength=17"
+    },
+    {
+      "id": "T08",
+      "name": "Enter 确认选项并继续正文",
+      "pass": true,
+      "detail": "正文事件 386 -> 387; choiceClosedLog=False"
+    },
+    {
+      "id": "T09",
+      "name": "运行期无错误日志",
+      "pass": true,
+      "detail": "errorLines=0"
+    }
+  ],
+  "titleTour": [
+    {
+      "control": "StartGame",
+      "speechLength": 8
+    },
+    {
+      "control": "LoadGame",
+      "speechLength": 6
+    },
+    {
+      "control": "Config",
+      "speechLength": 8
+    },
+    {
+      "control": "Extra",
+      "speechLength": 8
+    },
+    {
+      "control": "Weibo",
+      "speechLength": 9
+    },
+    {
+      "control": "Exit",
+      "speechLength": 8
+    },
+    {
+      "control": "Bilibili",
+      "speechLength": 9
+    },
+    {
+      "control": "NewsToggle",
+      "speechLength": 6
+    },
+    {
+      "control": "StartGame",
+      "speechLength": 8
+    }
+  ],
+  "counters": {
+    "mounted": 10,
+    "skipped": 1,
+    "dialogueEvents": 387,
+    "optionEvents": 1,
+    "speechLines": 397,
+    "readLines": 397,
+    "focusEvents": 10,
+    "errors": 0
+  }
+}

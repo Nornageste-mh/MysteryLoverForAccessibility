@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "expLabel": "0.1.1.1-EXP-5",
+  "version": "0.1.1.1",
+  "title": "ml2",
+  "titleName": "Mystery Lover 2",
+  "deployedDllSha256": "9C9FC53700D1E3F197CECF7A6F4F255DA45DE4236F8CE91195821EEEC3690032",
+  "testedAt": "2026-12-25T13:44:47.4681998+08:00",
+  "pass": true,
+  "cases": [
+    {
+      "id": "D01",
+      "name": "加载挂点与错误检查",
+      "pass": true,
+      "detail": "mounted=10 expected=10; skipped=1; errors=0"
+    },
+    {
+      "id": "D02",
+      "name": "标题 Tab 到达 Exit",
+      "pass": true,
+      "detail": "control=Exit"
+    },
+    {
+      "id": "D03",
+      "name": "Enter 打开系统对话框",
+      "pass": true,
+      "detail": "dialogDelta=1; speechDelta=1; buttonCount=2"
+    },
+    {
+      "id": "D04",
+      "name": "对话框只播一次完整最终正文+全部按钮",
+      "pass": true,
+      "detail": "dialogDelta=1; speechDelta=1; speech=[确定退出游戏？。按钮：确定，取消]"
+    },
+    {
+      "id": "D05",
+      "name": "Esc 取消退出对话框且游戏存活",
+      "pass": true,
+      "detail": "aliveBefore=True; aliveAfter=True"
+    },
+    {
+      "id": "D06",
+      "name": "Esc 后标题仍可 Tab 导航",
+      "pass": true,
+      "detail": "focusMoved=True; control=Bilibili"
+    },
+    {
+      "id": "D07",
+      "name": "对话框测试无错误日志",
+      "pass": true,
+      "detail": "errorLines=0"
+    }
+  ],
+  "counters": {
+    "dialogLogs": 1,
+    "speechLines": 7,
+    "errors": 0
+  }
+}

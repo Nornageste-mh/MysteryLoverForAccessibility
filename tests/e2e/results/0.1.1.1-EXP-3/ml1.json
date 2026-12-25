@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "expLabel": "0.1.1.1-EXP-3",
+  "version": "0.1.1.1",
+  "title": "ml1",
+  "titleName": "Mystery Lover",
+  "deployedDllSha256": "3BD114AB19DE6426F6C07D0AA75E32C04FD5D633694A4AC4D282360572276536",
+  "testedAt": "2026-12-25T13:13:51.3454568+08:00",
+  "pass": true,
+  "cases": [
+    {
+      "id": "T01",
+      "name": "加载与挂点",
+      "pass": true,
+      "detail": "mounted=8 expected=8; skipped=1 expected=1; contract=True; errors=0; pid=13964 hwnd=371656176"
+    },
+    {
+      "id": "T02",
+      "name": "标题 Tab 焦点遍历",
+      "pass": true,
+      "detail": "events=9; first=StartGame; last=StartGame; controls=StartGame[8], LoadGame[6], Config[8], Extra[8], Bilibili[9], Exit[8], DLC Story[9], Weibo[9], StartGame[8]"
+    },
+    {
+      "id": "T03",
+      "name": "标题控件标签覆盖率",
+      "pass": true,
+      "detail": "labelled(speechLength>2)=9/9"
+    },
+    {
+      "id": "T04",
+      "name": "Enter 从标题进入正文",
+      "pass": true,
+      "detail": "正文事件 0 -> 1; preludeChoices=0; preludeRightSeen=False; speech=10"
+    },
+    {
+      "id": "T05",
+      "name": "Ctrl 快进到达选项",
+      "pass": true,
+      "detail": "found=True; phases=10; 正文事件=755; speech=646; elapsed=152.1s"
+    },
+    {
+      "id": "T06",
+      "name": "选项播报与焦点交给游戏",
+      "pass": true,
+      "detail": "optionEvents=1; explicitNavigation=1; focusAssigned=1"
+    },
+    {
+      "id": "T07",
+      "name": "选项方向键不泄漏且逐项播报",
+      "pass": true,
+      "detail": "focusDelta=1; control=SelectionPhone(Clone); speechLength=12"
+    },
+    {
+      "id": "T08",
+      "name": "Enter 确认选项并继续正文",
+      "pass": true,
+      "detail": "正文事件 755 -> 756; choiceClosedLog=True"
+    },
+    {
+      "id": "T09",
+      "name": "运行期无错误日志",
+      "pass": true,
+      "detail": "errorLines=0"
+    }
+  ],
+  "titleTour": [
+    {
+      "control": "StartGame",
+      "speechLength": 8
+    },
+    {
+      "control": "LoadGame",
+      "speechLength": 6
+    },
+    {
+      "control": "Config",
+      "speechLength": 8
+    },
+    {
+      "control": "Extra",
+      "speechLength": 8
+    },
+    {
+      "control": "Bilibili",
+      "speechLength": 9
+    },
+    {
+      "control": "Exit",
+      "speechLength": 8
+    },
+    {
+      "control": "DLC Story",
+      "speechLength": 9
+    },
+    {
+      "control": "Weibo",
+      "speechLength": 9
+    },
+    {
+      "control": "StartGame",
+      "speechLength": 8
+    }
+  ],
+  "counters": {
+    "mounted": 8,
+    "skipped": 1,
+    "dialogueEvents": 756,
+    "optionEvents": 1,
+    "speechLines": 648,
+    "readLines": 648,
+    "focusEvents": 10,
+    "errors": 0
+  }
+}

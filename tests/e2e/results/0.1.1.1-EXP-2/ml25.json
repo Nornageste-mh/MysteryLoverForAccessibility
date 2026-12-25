@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "expLabel": "0.1.1.1-EXP-2",
+  "version": "0.1.1.1",
+  "title": "ml25",
+  "titleName": "Mystery Lover 2.5",
+  "deployedDllSha256": "D7C760E3E7F9E40EEC1A30FB9FFDD1F61B5BBF8CF08D6B42094E8A2B8EE340B1",
+  "testedAt": "2026-12-25T11:29:46.0971487+08:00",
+  "pass": false,
+  "cases": [
+    {
+      "id": "T01",
+      "name": "加载与挂点",
+      "pass": true,
+      "detail": "mounted=9 expected=9; skipped=0 expected=0; contract=True; errors=0; pid=18556 hwnd=380969158"
+    },
+    {
+      "id": "T02",
+      "name": "标题 Tab 焦点遍历",
+      "pass": true,
+      "detail": "events=11; first=StartGame; last=StartGame; controls=StartGame[8], LoadGame[6], Config[8], Extra[8], Exit[8], DLC[6], Guanwang[9], Weibo[9], Xiaoheihe[9], Bilibili[9], StartGame[8]"
+    },
+    {
+      "id": "T03",
+      "name": "标题控件标签覆盖率",
+      "pass": true,
+      "detail": "labelled(speechLength>2)=11/11"
+    },
+    {
+      "id": "T04",
+      "name": "Enter 从标题进入正文",
+      "pass": false,
+      "detail": "正文事件 0 -> 0; preludeChoices=25; speech=8"
+    },
+    {
+      "id": "T09",
+      "name": "运行期无错误日志",
+      "pass": true,
+      "detail": "errorLines=0"
+    }
+  ],
+  "titleTour": [
+    {
+      "control": "StartGame",
+      "speechLength": 8
+    },
+    {
+      "control": "LoadGame",
+      "speechLength": 6
+    },
+    {
+      "control": "Config",
+      "speechLength": 8
+    },
+    {
+      "control": "Extra",
+      "speechLength": 8
+    },
+    {
+      "control": "Exit",
+      "speechLength": 8
+    },
+    {
+      "control": "DLC",
+      "speechLength": 6
+    },
+    {
+      "control": "Guanwang",
+      "speechLength": 9
+    },
+    {
+      "control": "Weibo",
+      "speechLength": 9
+    },
+    {
+      "control": "Xiaoheihe",
+      "speechLength": 9
+    },
+    {
+      "control": "Bilibili",
+      "speechLength": 9
+    },
+    {
+      "control": "StartGame",
+      "speechLength": 8
+    }
+  ],
+  "counters": {
+    "mounted": 9,
+    "skipped": 0,
+    "dialogueEvents": 0,
+    "optionEvents": 0,
+    "speechLines": 8,
+    "readLines": 8,
+    "focusEvents": 11,
+    "errors": 0
+  }
+}

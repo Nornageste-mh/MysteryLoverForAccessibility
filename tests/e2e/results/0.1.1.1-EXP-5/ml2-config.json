@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "expLabel": "0.1.1.1-EXP-5",
+  "version": "0.1.1.1",
+  "title": "ml2",
+  "titleName": "Mystery Lover 2",
+  "deployedDllSha256": "9C9FC53700D1E3F197CECF7A6F4F255DA45DE4236F8CE91195821EEEC3690032",
+  "testedAt": "2026-12-25T13:59:54.9920978+08:00",
+  "pass": true,
+  "cases": [
+    {
+      "id": "C01",
+      "name": "设置测试前置：加载与新挂点",
+      "pass": true,
+      "detail": "mounted=10 expected=10; skipped=1; Toggle.Set=1; Slider.Set=1"
+    },
+    {
+      "id": "C02",
+      "name": "标题 Tab 到达 Config",
+      "pass": true,
+      "detail": "current=Config"
+    },
+    {
+      "id": "C03",
+      "name": "打开 Config 后 Tab 聚焦设置控件",
+      "pass": true,
+      "detail": "role=Toggle; control=Toggle-PageDisplay; speechLen=9"
+    },
+    {
+      "id": "C04",
+      "name": "Config 焦点标签已可辨识",
+      "pass": true,
+      "detail": "toggleReached=True; seen=Toggle-PageDisplay, Toggle-Mute; lastSpeech=[全局音量静音，开关，已关闭]"
+    },
+    {
+      "id": "C05",
+      "name": "Config 控件遍历焦点数增长",
+      "pass": true,
+      "detail": "focusEvents=4 -> 5"
+    },
+    {
+      "id": "C06",
+      "name": "Toggle 切换后播报新状态",
+      "pass": true,
+      "detail": "before=[全局音量静音，开关，已关闭] after=[全局音量静音，开关，已开启]"
+    },
+    {
+      "id": "C07",
+      "name": "Toggle 再切换恢复原状态并播报",
+      "pass": true,
+      "detail": "restored=[全局音量静音，开关，已关闭]"
+    },
+    {
+      "id": "C08",
+      "name": "滑块焦点标签与当前百分比",
+      "pass": true,
+      "detail": "control=Slider-MasterVolume; speech=[全局音量，滑块，100%]"
+    },
+    {
+      "id": "C09",
+      "name": "Slider 调值后播报新百分比",
+      "pass": true,
+      "detail": "before=[全局音量，滑块，100%] after=[全局音量，滑块，90%]"
+    },
+    {
+      "id": "C10",
+      "name": "Slider 反向调回原值并播报",
+      "pass": true,
+      "detail": "restored=[全局音量，滑块，100%]"
+    },
+    {
+      "id": "C11",
+      "name": "Config 测试无错误日志",
+      "pass": true,
+      "detail": "errorLines=0"
+    }
+  ],
+  "counters": {
+    "mounted": 10,
+    "skipped": 1,
+    "speechLines": 10,
+    "focusEvents": 6,
+    "toggleValueLogs": 2,
+    "sliderValueLogs": 2,
+    "errors": 0
+  }
+}
